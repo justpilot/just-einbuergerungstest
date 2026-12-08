@@ -50,7 +50,7 @@ on your device and teaches it with spaced repetition, in short daily sessions.
 > The app has **no internet permission** – the manifest even strips it if a library tries to add it.
 > It contains no ads, no analytics and no crash reporting. Your progress never leaves your device.
 
-Details: [PRIVACY.md](PRIVACY.md)
+Details: [privacy policy](https://legal.justpilot.io/en/apps/einbuergerungstest/privacy) (summary in [PRIVACY.md](PRIVACY.md)), [imprint](https://legal.justpilot.io/en/imprint)
 
 ## Tech stack
 

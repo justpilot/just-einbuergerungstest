@@ -75,7 +75,8 @@ private const val SOURCE_URL = "github.com/justpilot/just-einbuergerungstest"
 
 // The app itself has no network access; these links open in the browser.
 private const val SOURCE_LINK = "https://$SOURCE_URL"
-private const val PRIVACY_LINK = "$SOURCE_LINK/blob/main/PRIVACY.md"
+// Binding privacy policy, also the URL in the Play Console.
+private const val PRIVACY_LINK = "https://legal.justpilot.io/de/apps/einbuergerungstest/datenschutz"
 
 /** Libraries shipped in the APK; every one is under the Apache License 2.0. */
 private val LIBRARIES = listOf(
