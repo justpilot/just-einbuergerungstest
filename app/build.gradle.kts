@@ -18,9 +18,9 @@ android {
         applicationId = "io.justpilot.justeinbuergerung"
         minSdk = 31
         targetSdk = 37
-        versionCode = 1
+        versionCode = 2
         // SemVer; releases are tagged vX.Y.Z on main.
-        versionName = "1.0.0"
+        versionName = "1.0.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
