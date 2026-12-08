@@ -1,6 +1,11 @@
 # Datenschutzerklärung / Privacy policy
 
-*Stand / Last updated: 29 October 2026*
+*Stand / Last updated: 8 December 2026*
+
+> Maßgeblich ist die vollständige Datenschutzerklärung unter
+> <https://legal.justpilot.io/de/apps/einbuergerungstest/datenschutz>.
+> The full privacy policy (English) is at <https://legal.justpilot.io/en/apps/einbuergerungstest/privacy>;
+> this file is a summary.
 
 ## Deutsch
 
@@ -17,6 +22,7 @@
   über *App-Info → Speicher → Daten löschen* oder durch Deinstallieren der App.
 
 Fragen zum Datenschutz: <https://github.com/justpilot/just-einbuergerungstest/issues>
+Verantwortlicher und Kontakt: [Impressum](https://legal.justpilot.io/de/impressum)
 
 ## English
 
@@ -33,3 +39,4 @@ Fragen zum Datenschutz: <https://github.com/justpilot/just-einbuergerungstest/is
   via *App info → Storage → Clear data*, or by uninstalling the app.
 
 Questions about privacy: <https://github.com/justpilot/just-einbuergerungstest/issues>
+Controller and contact: [Imprint](https://legal.justpilot.io/en/imprint)
