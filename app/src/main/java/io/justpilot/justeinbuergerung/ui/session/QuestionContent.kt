@@ -261,7 +261,7 @@ private fun ZoomedImage(bitmap: ImageBitmap, contentDescription: String, onDismi
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         var scale by remember { mutableFloatStateOf(1f) }
         var offset by remember { mutableStateOf(Offset.Zero) }
-        val transform = rememberTransformableState { zoomChange, panChange, _ ->
+        val transform = rememberTransformableState { _, zoomChange, panChange, _ ->
             scale = (scale * zoomChange).coerceIn(1f, MAX_ZOOM)
             offset = if (scale == 1f) Offset.Zero else offset + panChange
         }

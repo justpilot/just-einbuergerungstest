@@ -1,6 +1,5 @@
 package io.justpilot.justeinbuergerung.ui.catalog
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,7 +15,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -47,7 +45,7 @@ fun CatalogContent(state: CatalogUiState, onStartSession: (SessionSelection) -> 
                 SectionHeader(stringResource(R.string.catalog_topics))
                 state.topics.forEach { (category, overview) ->
                     ListItem(
-                        headlineContent = { Text(category.title(state.state)) },
+                        onClick = { onStartSession(SessionSelection.Topic(category)) },
                         // Same segments as on Home, so box 2 shows as progress before anything is mastered.
                         supportingContent = {
                             Column {
@@ -55,8 +53,7 @@ fun CatalogContent(state: CatalogUiState, onStartSession: (SessionSelection) -> 
                                 StackedBoxBar(overview, Modifier.padding(top = 8.dp))
                             }
                         },
-                        modifier = Modifier.clickable { onStartSession(SessionSelection.Topic(category)) },
-                    )
+                    ) { Text(category.title(state.state)) }
                 }
                 SectionHeader(stringResource(R.string.catalog_review))
                 ReviewItem(
@@ -93,11 +90,9 @@ private fun SectionHeader(text: String) {
 private fun ReviewItem(title: String, count: Int, countText: String, icon: Int, onClick: () -> Unit) {
     val enabled = count > 0
     ListItem(
-        headlineContent = { Text(title) },
+        onClick = onClick,
+        enabled = enabled,
         supportingContent = { Text(if (enabled) countText else stringResource(R.string.catalog_empty)) },
         leadingContent = { Icon(painterResource(icon), contentDescription = null) },
-        modifier = Modifier
-            .clickable(enabled = enabled, onClick = onClick)
-            .alpha(if (enabled) 1f else 0.5f),
-    )
+    ) { Text(title) }
 }

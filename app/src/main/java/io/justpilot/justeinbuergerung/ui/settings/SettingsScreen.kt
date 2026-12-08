@@ -3,7 +3,6 @@ package io.justpilot.justeinbuergerung.ui.settings
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -67,6 +66,7 @@ import io.justpilot.justeinbuergerung.ui.common.FederalStateItem
 import io.justpilot.justeinbuergerung.ui.common.LargeTitleScaffold
 import io.justpilot.justeinbuergerung.ui.common.federalStatesByName
 import io.justpilot.justeinbuergerung.ui.common.hint
+import io.justpilot.justeinbuergerung.ui.common.radioListItemColors
 import io.justpilot.justeinbuergerung.ui.common.title
 import io.justpilot.justeinbuergerung.ui.theme.colorScheme
 import kotlinx.coroutines.launch
@@ -120,66 +120,64 @@ fun SettingsContent(
     var confirmReset by rememberSaveable { mutableStateOf(false) }
     var showLicenses by rememberSaveable { mutableStateOf(false) }
     val uriHandler = LocalUriHandler.current
-    // Without a browser there is nothing to open; the address stays readable in the item.
-    val open = { url: String -> runCatching { uriHandler.openUri(url) } }
+    val open = { url: String ->
+        // Without a browser there is nothing to open; the address stays readable in the item.
+        try {
+            uriHandler.openUri(url)
+        } catch (_: IllegalArgumentException) {
+        }
+    }
 
     LargeTitleScaffold(stringResource(R.string.nav_settings), snackbarHost = { SnackbarHost(snackbar) }) { padding ->
         Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState())) {
             SectionHeader(stringResource(R.string.settings_section_learning))
             ListItem(
-                headlineContent = { Text(stringResource(R.string.settings_state)) },
+                onClick = { pickState = true },
                 supportingContent = { Text(settings.federalState?.germanName.orEmpty()) },
-                modifier = Modifier.clickable { pickState = true },
-            )
+            ) { Text(stringResource(R.string.settings_state)) }
             ListItem(
-                headlineContent = { Text(stringResource(R.string.settings_translation)) },
                 supportingContent = { Text(stringResource(R.string.settings_translation_hint)) },
-            )
+            ) { Text(stringResource(R.string.settings_translation)) }
             Column(Modifier.selectableGroup()) {
                 Language.translations.forEach { language ->
                     val selected = settings.translationLanguage == language
                     ListItem(
-                        headlineContent = { Text(language.title()) },
+                        selected = selected,
+                        onClick = { onTranslationLanguage(language) },
                         leadingContent = { RadioButton(selected = selected, onClick = null) },
-                        modifier = Modifier.selectable(selected, role = Role.RadioButton) { onTranslationLanguage(language) },
-                    )
+                        colors = radioListItemColors(),
+                    ) { Text(language.title()) }
                 }
             }
+            // Not the `checked` overload: that one announces a checkbox, this row is a switch.
             ListItem(
-                headlineContent = { Text(stringResource(R.string.settings_haptics)) },
+                modifier = Modifier.toggleable(settings.hapticsEnabled, role = Role.Switch, onValueChange = onHaptics),
                 supportingContent = { Text(stringResource(R.string.settings_haptics_hint)) },
                 trailingContent = { Switch(checked = settings.hapticsEnabled, onCheckedChange = null) },
-                modifier = Modifier.toggleable(settings.hapticsEnabled, role = Role.Switch, onValueChange = onHaptics),
-            )
+            ) { Text(stringResource(R.string.settings_haptics)) }
 
             SectionHeader(stringResource(R.string.settings_section_appearance))
-            ListItem(headlineContent = { Text(stringResource(R.string.settings_theme)) })
+            ListItem { Text(stringResource(R.string.settings_theme)) }
             ThemeModeChoice(settings.themeMode, onThemeMode)
-            ListItem(headlineContent = { Text(stringResource(R.string.settings_palette)) })
+            ListItem { Text(stringResource(R.string.settings_palette)) }
             PaletteChoice(settings.palette, onPalette)
 
             SectionHeader(stringResource(R.string.settings_section_data))
             ListItem(
-                headlineContent = { Text(stringResource(R.string.settings_reset), color = MaterialTheme.colorScheme.error) },
+                onClick = { confirmReset = true },
                 supportingContent = { Text(stringResource(R.string.settings_reset_hint)) },
-                modifier = Modifier.clickable { confirmReset = true },
-            )
+            ) { Text(stringResource(R.string.settings_reset), color = MaterialTheme.colorScheme.error) }
 
             SectionHeader(stringResource(R.string.settings_section_info))
             ListItem(
-                headlineContent = { Text(stringResource(R.string.settings_about)) },
                 supportingContent = { Text(stringResource(R.string.settings_about_text, BuildConfig.VERSION_NAME)) },
-            )
+            ) { Text(stringResource(R.string.settings_about)) }
             LinkItem(stringResource(R.string.settings_source), SOURCE_URL) { open(SOURCE_LINK) }
             LinkItem(stringResource(R.string.settings_privacy), stringResource(R.string.settings_privacy_text)) { open(PRIVACY_LINK) }
+            ListItem(onClick = { showLicenses = true }) { Text(stringResource(R.string.settings_licenses)) }
             ListItem(
-                headlineContent = { Text(stringResource(R.string.settings_licenses)) },
-                modifier = Modifier.clickable { showLicenses = true },
-            )
-            ListItem(
-                headlineContent = { Text(stringResource(R.string.settings_sources)) },
                 supportingContent = { Text(stringResource(R.string.settings_sources_text)) },
-            )
+            ) { Text(stringResource(R.string.settings_sources)) }
         }
     }
 
@@ -311,9 +309,8 @@ private fun Swatch(colors: ColorScheme, selected: Boolean) {
 @Composable
 private fun LinkItem(title: String, supporting: String, onClick: () -> Unit) {
     ListItem(
-        headlineContent = { Text(title) },
+        onClick = onClick,
         supportingContent = { Text(supporting) },
         trailingContent = { Icon(painterResource(R.drawable.ic_open_in_new), contentDescription = null) },
-        modifier = Modifier.clickable(onClick = onClick),
-    )
+    ) { Text(title) }
 }

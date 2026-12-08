@@ -95,7 +95,6 @@ private val dateFormat = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIU
 private fun ResultItem(result: SessionResult) {
     val passed = result.correct >= ExamResult.CITIZENSHIP_PASS_MARK
     ListItem(
-        headlineContent = { Text(stringResource(R.string.exam_score, result.correct, result.total)) },
         supportingContent = { Text(dateFormat.format(result.finishedAt.atZone(ZoneId.systemDefault()))) },
         leadingContent = {
             Icon(
@@ -111,5 +110,5 @@ private fun ResultItem(result: SessionResult) {
                 color = if (passed) AppTheme.feedbackColors.correct else MaterialTheme.colorScheme.error,
             )
         },
-    )
+    ) { Text(stringResource(R.string.exam_score, result.correct, result.total)) }
 }
